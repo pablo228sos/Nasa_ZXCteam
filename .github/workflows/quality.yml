@@ -32,3 +32,24 @@ jobs:
         run: python scripts/verify_globe_assets.py
       - name: Verify coordinate and horizon calculations
         run: npm run test:probe
+
+  browser:
+    name: Browser interaction and responsive checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install Node dependencies
+        run: npm ci
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+      - name: Test responsive science interface and atlas
+        run: npm run test:ui
+      - name: Test moved-point interaction and evidence export
+        run: npm run test:probe-ui
